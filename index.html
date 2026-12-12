@@ -6,6 +6,7 @@
 <title>المجلس القومي للدفاع المدني</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/cms.css">
 <style>
 :root{--ink:#173b59;--bg:#f2f5f8;--card:#fff;--line:#d9e0e8;--mute:#5b6b7f;--acc:#be2d34;--accbg:#fbeaeb;--hd:#173b59;--hdt:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8edf3;--bg:#0f1824;--card:#16222f;--line:#2a3a4c;--mute:#9aabbd;--acc:#ff6b7d;--accbg:#2d1a1e;--hd:#0a1a30;color-scheme:dark}}
@@ -77,6 +78,7 @@ header{background:#173b59;border-bottom:3px solid #d9a441}
 .hero h1{font-size:clamp(26px,4vw,40px);font-weight:800}
 .wel{font-size:18px;opacity:.92;max-width:52ch;margin:0;border-inline-start:4px solid #d9a441;padding-inline-start:14px}
 .hv svg{width:100%;height:auto;display:block}
+.hv img{width:100%;height:auto;aspect-ratio:360/260;object-fit:cover;object-position:100% 50%;display:block}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px 20px}.hv{display:none}}
 .alert{display:flex;gap:12px;align-items:center;background:#fdecee;color:#7a0b1c;border:1px solid #f3b6bd;border-inline-start:6px solid #be2d34;border-radius:12px;padding:10px 16px;margin-bottom:18px;text-decoration:none}
 .alert b{background:#be2d34;color:#fff;border-radius:999px;padding:0 14px;font-size:13px;white-space:nowrap}
@@ -135,6 +137,9 @@ footer .fw section:first-child b{color:#d9a441}
 </div></header>
 <main id="app"></main>
 <footer id="ftr"></footer>
+<script src="assets/content-types.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/cms.js"></script>
 <script>
 // [id, عربي, English, group, description, subtopics, kind]
 var S=[
@@ -206,7 +211,7 @@ function docRow(x){var s=sec(x.sec);return'<div class="row"><div><a href="#'+x.s
 function crumb(s){return'<div class="g'+s[3]+'"><div class="crumb"><a href="#home">'+t("home")+'</a> / '+G[L][s[3]]+'</div><h1 class="pt">'+nm(s)+'</h1><p class="lead">'+dsc(s)+'</p></div>'}
 var IC={info:"M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6",docs:"M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",news:"M4 10v4h3l7 4V6L7 10zM17 9a4 4 0 010 6",gallery:"M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4",contact:"M5 4h4l2 5-2 1a11 11 0 005 5l1-2 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2",search:"M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5",services:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16l3 3 5-6",archive:"M3 4h18v4H3zM5 8v12h14V8M10 12h4",awareness:"M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"};
 var ico=function(s){var k=s[0]=="news"||s[0]=="announcements"?"news":s[0]=="awareness"?"awareness":s[6];return'<span class="ic"><svg viewBox="0 0 24 24"><path d="'+IC[k]+'"/></svg></span>'};
-var HV='<svg viewBox="0 0 360 260"><circle cx="270" cy="70" r="40" fill="#c9962b" opacity=".9"/><path d="M0 205h360v55H0z" fill="#06182f"/><rect x="40" y="130" width="190" height="62" rx="8" fill="#c8102e"/><rect x="200" y="106" width="70" height="86" rx="8" fill="#e11d3b"/><rect x="212" y="116" width="46" height="30" rx="4" fill="#bfe3ff"/><path d="M50 118l130-34" stroke="#e8edf3" stroke-width="7" stroke-linecap="round"/><rect x="60" y="150" width="120" height="6" fill="#fff" opacity=".8"/><circle cx="90" cy="196" r="18" fill="#111"/><circle cx="90" cy="196" r="7" fill="#aaa"/><circle cx="235" cy="196" r="18" fill="#111"/><circle cx="235" cy="196" r="7" fill="#aaa"/><circle cx="305" cy="170" r="24" fill="#1b7f5c"/><path d="M305 158v24M293 170h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+var HV='<img src="assets/img/hero-emergency.jpg" alt="" decoding="async">';
 function home(){
  var news=D.filter(function(x){return x.sec=="news"}).slice(0,3),dec=D.filter(function(x){return x.sec=="decisions"}).slice(0,3);
  var h='<a class="alert" href="#announcements"><b>'+t("alt")+'</b><span>'+t("al")+'</span></a><section class="hero"><div><h1>'+t("wel")+'</h1><p class="wel">'+t("q")+'</p><form class="sf" onsubmit="return go(this)" style="margin-top:18px"><input name="q" placeholder="'+t("ph")+'" aria-label="'+t("go")+'"><button class="btn">'+t("go")+'</button></form></div><div class="hv" aria-hidden="true">'+HV+'</div></section>';
@@ -242,6 +247,7 @@ function search(s){
   $("sr").innerHTML=secs.length+ds.length?o:'<p class="meta">'+t("none")+'</p>'},0);return h}
 function route(){
  closeMenus();var id=location.hash.slice(1)||"home",s=sec(id),a=$("app"),h;
+ if(window.CMS&&CMS.on&&CMS.handle(id,s,a))return;
  if(!s){h=home()}else{var k=s[6];h=k=="info"?info(s):k=="docs"?docs(s,D.filter(function(x){return x.sec==id})):k=="archive"?docs(null,D,true):k=="gallery"?gallery(s):k=="contact"?contact(s):k=="services"?services(s):search(s)}
  a.innerHTML=h;document.title=(s?nm(s)+" | ":"")+t("n");window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);build();route();

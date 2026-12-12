@@ -1,0 +1,7 @@
+.env
+.demo-accounts.json
+node_modules/
+data/
+uploads/
+database/
+assets/config.local.js
