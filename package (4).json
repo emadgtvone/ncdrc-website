@@ -1,0 +1,2 @@
+{"name":"directus-extension-ncdc-guard","version":"1.0.0","description":"حماية خادمية: تمنع تغيير حالة المحتوى والحقول الحساسة خارج مسار سير العمل.","type":"module","license":"UNLICENSED","private":true,
+"directus:extension":{"type":"hook","path":"index.js","source":"index.js","host":"^12.0.0"}}

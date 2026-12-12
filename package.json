@@ -1,0 +1,1 @@
+{"name":"ncdc-tests","private":true,"type":"module","description":"اختبارات الواجهة فقط تحتاج jsdom. اختبار acceptance.mjs لا يحتاج أي حزمة.","devDependencies":{"jsdom":"^27.0.0"}}

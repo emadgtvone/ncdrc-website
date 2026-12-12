@@ -1,0 +1,23 @@
+[Unit]
+Description=NCDC Directus CMS
+After=network-online.target mysql.service
+Wants=network-online.target mysql.service
+
+[Service]
+Type=simple
+User=ncdc
+Group=ncdc
+WorkingDirectory=/srv/ncdc/directus
+ExecStart=/opt/node/bin/node /srv/ncdc/directus/node_modules/directus/cli.js start
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/ncdc
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
